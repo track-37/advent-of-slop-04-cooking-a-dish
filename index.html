@@ -3,20 +3,83 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <title>Peanut butter &amp; honey sandwich — Advent of AI Slop</title>
+    <meta
+      name="description"
+      content="A 3D kitchen sandbox: spread peanut butter with a knife, drip honey from a squeeze bear, and stack as much bread as you like on the plate."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="Peanut butter &amp; honey sandwich — Advent of AI Slop" />
+    <meta
+      property="og:description"
+      content="A 3D kitchen sandbox: spread peanut butter with a knife, drip honey from a squeeze bear, and stack as much bread as you like on the plate."
+    />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='3' width='14' height='3' rx='1.2' fill='%23d9a05b'/%3E%3Crect x='1' y='6' width='14' height='2.4' fill='%23c08d45'/%3E%3Crect x='1' y='8.4' width='14' height='2.4' fill='%23e89a12'/%3E%3Crect x='1' y='10.8' width='14' height='3' rx='1.2' fill='%23d9a05b'/%3E%3C/svg%3E"
+    />
     <script type="module" src="./src/badge.ts"></script>
     <script type="module" src="./src/main.ts"></script>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: #f1f1ee;
+      }
+      #app {
+        position: fixed;
+        inset: 0;
+      }
+      #app canvas {
+        display: block;
+        touch-action: none;
+      }
+      #hint {
+        position: fixed;
+        left: 50%;
+        bottom: max(1rem, env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+        max-width: min(92vw, 40rem);
+        padding: 0.45rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(28, 26, 22, 0.72);
+        color: #f6f2e8;
+        font: 500 0.875rem/1.35 system-ui, sans-serif;
+        text-align: center;
+        pointer-events: none;
+        backdrop-filter: blur(4px);
+      }
+      #clear {
+        position: fixed;
+        right: max(0.9rem, env(safe-area-inset-right));
+        bottom: max(1rem, env(safe-area-inset-bottom));
+        border: 0;
+        border-radius: 999px;
+        padding: 0.5rem 0.95rem;
+        background: rgba(28, 26, 22, 0.72);
+        color: #f6f2e8;
+        font: 600 0.8125rem/1 system-ui, sans-serif;
+        cursor: pointer;
+        backdrop-filter: blur(4px);
+      }
+      #clear:hover {
+        background: rgba(28, 26, 22, 0.88);
+      }
+      @media (max-width: 560px) {
+        #hint {
+          bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 3rem);
+          font-size: 0.8125rem;
+        }
+      }
+    </style>
   </head>
   <body>
     <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
+    <advent-badge day="4" name="Cooking a dish"></advent-badge>
     <main id="app"></main>
   </body>
 </html>
