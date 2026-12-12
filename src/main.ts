@@ -27,6 +27,7 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(46, 1, 0.05, 60);
 
 const world = buildWorld(scene, renderer);
+resize();
 
 // ---- DOM furniture ----
 const hint = document.createElement('div');

@@ -47,6 +47,10 @@ export function createTools(
   const camTarget = new THREE.Vector3(0, 0.99, 0.05);
   let theta = 0.35, phi = 0.98, dist = 2.6;
   let thetaT = theta, phiT = phi, distT = dist;
+  // Portrait phones need more room than the desktop framing.
+  if (camera.aspect < 1) {
+    dist = distT = 3.4;
+  }
 
   // ---- pointer state ----
   let ptr: PointerState | null = null;
@@ -278,7 +282,11 @@ export function createTools(
   // ---- pointer events ----
   function onDown(e: PointerEvent): void {
     sfx.ensureAudio();
-    dom.setPointerCapture(e.pointerId);
+    try {
+      dom.setPointerCapture(e.pointerId);
+    } catch {
+      // Synthetic or already-dead pointers: the gesture still works without capture.
+    }
     ptr = {
       id: e.pointerId,
       startX: e.clientX,
@@ -371,7 +379,11 @@ export function createTools(
     const mode = ptr.mode;
     const selectTool = ptr.selectTool;
     ptr = null;
-    dom.releasePointerCapture(e.pointerId);
+    try {
+      dom.releasePointerCapture(e.pointerId);
+    } catch {
+      // Not captured (or already released); nothing to undo.
+    }
     if (mode === 'maybeSelect' && moved <= 8) {
       setTool(tool === selectTool ? 'none' : selectTool);
       return;
