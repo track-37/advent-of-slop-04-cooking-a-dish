@@ -27,8 +27,8 @@ None. Every mesh, texture and sound on the page is generated procedurally at run
 ## How it was made
 
 - Model: Qwen 4 (strata), agent: OpenCode, on 2026-12-11/12.
-- Tokens for the session (as of the first push): 30,121 in / 34,132 out / 27,150 reasoning /
-  3,487,385 cache-read.
+- Tokens for the session (final): 31,137 in / 38,187 out / 28,637 reasoning /
+  4,534,347 cache-read.
 - The paint trick: each bread slice top and the plate well carry a `CanvasTexture`; pointer drags
   are raycast onto those planes and stamped as blobs (peanut butter: overlapping tan ellipses and
   scrape streaks; honey: radial amber gradients with a baked highlight). Stacking works because a
